@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'gender',
     ];
 
     /**
@@ -44,5 +46,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Relasi dengan Pengaduan
+    public function pengaduans()
+    {
+        return $this->hasMany(Pengaduan::class);
+    }
+
+    // Relasi dengan Respons
+    public function respons()
+    {
+        return $this->hasMany(Respons::class);
     }
 }
